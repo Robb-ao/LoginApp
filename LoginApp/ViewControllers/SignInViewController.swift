@@ -7,6 +7,8 @@
 
 import UIKit
 import FirebaseAuth
+import FirebaseCore
+import GoogleSignIn
 
 class SignInViewController: UIViewController {
     
@@ -34,21 +36,45 @@ class SignInViewController: UIViewController {
         }
     }
     
-    @IBAction func signUp(_ sender: Any) {
-        let email = usernameTextField.text ?? ""
-        let password = passwordTextField.text ?? ""
+    @IBAction func signInWithGoogle(_ sender: Any){
+        guard let clientID = FirebaseApp.app()?.options.clientID else { return }
         
-        Auth.auth().createUser(withEmail: email, password: password) { [unowned self] authResult, error in
+        // Create Google Sign In configuration object.
+        let config = GIDConfiguration(clientID: clientID)
+        GIDSignIn.sharedInstance.configuration = config
+        
+        // Start the sign in flow!
+        GIDSignIn.sharedInstance.signIn(withPresenting: self) { result, error in
             if let error = error {
-                //Mostrar error al usuario
+                //TODO: Mostrar error al usuario
                 print(error.localizedDescription)
                 return
             }
             
-            //Mostrar resultado correcto al usuario
-            print("User Created successfully")
+            guard let user = result?.user,
+                  let idToken = user.idToken?.tokenString
+                    else {
+                print("Cannot retrieve user Token")
+                return
+            }
+            
+            let credential = GoogleAuthProvider.credential(withIDToken: idToken,
+                                                           accessToken: user.accessToken.tokenString)
+            self.signIn(with: credential)
         }
     }
-
+    func signIn(with credential: AuthCredential) {
+        Auth.auth().signIn(with: credential) { [unowned self] result, error in
+            if let error = error {
+                //TODO: Mostrar error al usuario
+                print(error.localizedDescription)
+                return
+          }
+            //Navegar al Home
+            print("User signed in successfully")
+            performSegue(withIdentifier: "NavigateToHome", sender: nil)
+        }
+            
+    }
 }
 

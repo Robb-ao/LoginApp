@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "13.2.0",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/google/GoogleSignIn-iOS",
+      "version": {
+        "up-to-next-major-version": "10.1.0",
+      },
     },
   ],
   "files": [
@@ -55,6 +61,10 @@
       ],
       "package-product-members": [
         {
+          "package": "GoogleSignIn-iOS",
+          "product-name": "GoogleSignIn",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "firebase-ios-sdk",
           "product-name": "FirebaseAuth",
           "build-phase": { "build-phase": "frameworks" },

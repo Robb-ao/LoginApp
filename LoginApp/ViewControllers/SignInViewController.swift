@@ -18,6 +18,10 @@ class SignInViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        if Auth.auth().currentUser != nil {
+            navigateToHome() 
+        }
     }
 
     @IBAction func signIn(_ sender: Any) {
@@ -32,7 +36,7 @@ class SignInViewController: UIViewController {
             }
             //Navegar al Home
             print("User signed in successfully")
-            performSegue(withIdentifier: "NavigateToHome", sender: nil)
+            navigateToHome()
         }
     }
     
@@ -72,9 +76,13 @@ class SignInViewController: UIViewController {
           }
             //Navegar al Home
             print("User signed in successfully")
-            performSegue(withIdentifier: "NavigateToHome", sender: nil)
+            navigateToHome()
         }
             
+    }
+    
+    func navigateToHome() {
+        performSegue(withIdentifier: "NavigateToHome", sender: nil)
     }
 }
 

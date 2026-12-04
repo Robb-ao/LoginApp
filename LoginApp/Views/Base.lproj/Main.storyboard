@@ -33,7 +33,7 @@
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="correo@correo.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="IXp-fQ-JLR">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="correo@correo.com" borderStyle="roundedRect" placeholder="correo@correo.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="IXp-fQ-JLR">
                                                 <rect key="frame" x="8" y="178" width="369" height="34"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -46,7 +46,7 @@
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dpx-lt-qgm" userLabel="Password Text Field">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="123456" borderStyle="roundedRect" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dpx-lt-qgm" userLabel="Password Text Field">
                                                 <rect key="frame" x="12" y="265" width="365" height="34"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -163,7 +163,7 @@
                     <connections>
                         <outlet property="passwordTextField" destination="dpx-lt-qgm" id="9B6-kN-gRI"/>
                         <outlet property="usernameTextField" destination="IXp-fQ-JLR" id="lco-fK-MP8"/>
-                        <segue destination="KXF-wO-Ko2" kind="show" identifier="NavigateToHome" id="aGm-dI-KN0"/>
+                        <segue destination="wLq-P7-qEc" kind="show" identifier="NavigateToHome" id="aGm-dI-KN0"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -171,6 +171,22 @@
             <point key="canvasLocation" x="-823.66412213740455" y="110.56338028169014"/>
         </scene>
         <!--Home-->
+        <scene sceneID="ZEZ-jh-7ya">
+            <objects>
+                <viewController id="hHL-yc-N0j" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="qSS-70-PkK">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="1em-GK-FbY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Home" id="vNY-rd-Cie"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="IkT-4I-Okx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1724" y="2407"/>
+        </scene>
+        <!--Add-->
         <scene sceneID="fwr-IG-Lpj">
             <objects>
                 <viewController id="KXF-wO-Ko2" sceneMemberID="viewController">
@@ -180,11 +196,39 @@
                         <viewLayoutGuide key="safeArea" id="vcV-e1-KqK"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Home" id="RQC-oL-1ud"/>
+                    <navigationItem key="navigationItem" title="Add" id="RQC-oL-1ud"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="p7r-Mr-egi" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-824" y="843"/>
+            <point key="canvasLocation" x="-825" y="2406"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="q69-z4-Dgp">
+            <objects>
+                <viewController id="uve-lA-hqq" customClass="SettingsViewController" customModule="LoginApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="jL1-fk-S25">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BMc-5B-JBt">
+                                <rect key="frame" x="151" y="303" width="90" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="tintColor" systemColor="systemRedColor"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" title="Sign Out"/>
+                                <connections>
+                                    <action selector="signOut:" destination="uve-lA-hqq" eventType="touchUpInside" id="L2o-4f-RHu"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="MfN-rE-fkc"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" id="2i5-3M-EmH"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rob-ao-N0y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="88" y="2406"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="aNv-0v-qcN">
@@ -352,9 +396,92 @@
             </objects>
             <point key="canvasLocation" x="-1750.3816793893129" y="110.56338028169014"/>
         </scene>
+        <!--Main-->
+        <scene sceneID="u5t-cY-bCu">
+            <objects>
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="wLq-P7-qEc" customClass="RootViewController" customModule="LoginApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" title="Main" id="vBM-yZ-8qO"/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="lEv-W8-lbs">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="Xep-2d-CFd" kind="relationship" relationship="viewControllers" id="E4V-gG-Beo"/>
+                        <segue destination="XMW-LC-eCm" kind="relationship" relationship="viewControllers" id="fRb-Ix-qo3"/>
+                        <segue destination="dY4-Ww-Y0g" kind="relationship" relationship="viewControllers" id="06b-Ku-d63"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Sdf-g6-6Jf" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-825.19083969465646" y="842.95774647887333"/>
+        </scene>
+        <!--Home-->
+        <scene sceneID="U6G-RT-KbP">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Xep-2d-CFd" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="house" catalog="system" selectedImage="house.fill" id="CrI-y7-jPu"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="1W4-E6-Gpc">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="hHL-yc-N0j" kind="relationship" relationship="rootViewController" id="glY-GL-tif"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="r7w-AI-aIY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1724.4274809160304" y="1664.7887323943662"/>
+        </scene>
+        <!--Add-->
+        <scene sceneID="yQk-5f-Q4S">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="XMW-LC-eCm" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Add" image="plus.circle" catalog="system" selectedImage="plus.circle.fill" id="WGL-AC-CvE"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bJt-RI-Zpv">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="KXF-wO-Ko2" kind="relationship" relationship="rootViewController" id="pex-wb-2mR"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="erw-qI-MZU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-825" y="1665"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="PAK-bt-NcS">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="dY4-Ww-Y0g" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" selectedImage="gearshape.fill" id="Dph-RP-fYc"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Czm-GQ-3G3">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="uve-lA-hqq" kind="relationship" relationship="rootViewController" id="h3k-6S-CqY"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3Mp-9h-rCb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="87.786259541984734" y="1664.7887323943662"/>
+        </scene>
     </scenes>
     <resources>
         <image name="1.brakesignal" catalog="system" width="128" height="91"/>
+        <image name="gearshape" catalog="system" width="128" height="128"/>
+        <image name="gearshape.fill" catalog="system" width="128" height="128"/>
+        <image name="house" catalog="system" width="128" height="108"/>
+        <image name="house.fill" catalog="system" width="128" height="108"/>
+        <image name="plus.circle" catalog="system" width="128" height="128"/>
+        <image name="plus.circle.fill" catalog="system" width="128" height="128"/>
         <systemColor name="separatorColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.12" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

@@ -16,22 +16,21 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     var listener: ListenerRegistration? = nil
     
     @IBOutlet weak var tableView: UITableView!
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         // Do any additional setup after loading the view.
         tableView.dataSource = self
         tableView.delegate = self
         
-        fetchData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
         fetchData()
-
+        
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -59,13 +58,22 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     }
     
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let item = UIContextualAction(style: .destructive, title: "Delete") { [unowned self](UIContextualAction, view, boolValue) in
-            let item = self.toDoList[indexPath.row]
-            self.deleteTask(task: item)
-        }
-        item.image = UIImage(systemName: "trash.fill")
+        let task = toDoList[indexPath.row]
         
-        let swipeActions = UISwipeActionsConfiguration(actions: [item])
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [unowned self] _, _, completionHandler in
+            self.presentDeleteAlert(for: task)
+            completionHandler(true)
+        }
+        deleteAction.image = UIImage(systemName: "trash.fill")
+        
+        let editAction = UIContextualAction(style: .normal, title: "Edit") { [unowned self] _, _, completionHandler in
+            self.presentEditAlert(for: task)
+            completionHandler(true)
+        }
+        editAction.backgroundColor = .systemBlue
+        editAction.image = UIImage(systemName: "pencil")
+        
+        let swipeActions = UISwipeActionsConfiguration(actions: [deleteAction, editAction])
         return swipeActions
     }
     
@@ -102,15 +110,31 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     
     func checkTask(task: ToDo) {
         let db = Firestore.firestore()
-            
-            var task = task
-            task.done = !task.done
+        
+        var task = task
+        task.done = !task.done
         
         do {
             try db.collection("ToDos").document(task.id).setData(from: task)
             print ("Document succesfully written!")
         } catch {
             print ("Error writing document: \(error)")
+        }
+    }
+    
+    func editTask(task: ToDo, newTitle: String) {
+        let trimmedTitle = newTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedTitle.isEmpty else { return }
+        
+        let db = Firestore.firestore()
+        var updatedTask = task
+        updatedTask.title = trimmedTitle
+        
+        do {
+            try db.collection("ToDos").document(updatedTask.id).setData(from: updatedTask)
+            print("Document successfully updated!")
+        } catch {
+            print("Error updating document: \(error)")
         }
     }
     
@@ -123,6 +147,42 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
                 print("Error removing document: \(error)")
             }
         }
+    }
+    
+    func presentEditAlert(for task: ToDo) {
+        let alertController = UIAlertController(title: "Edit Task",message: "Update task title",preferredStyle: .alert)
+        
+        alertController.addTextField { textField in
+            textField.text = task.title
+            textField.clearButtonMode = .whileEditing
+        }
+        
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        
+        let saveAction = UIAlertAction(title: "Save", style: .default) { [unowned alertController, unowned self] _ in
+            let newTitle = alertController.textFields?.first?.text ?? ""
+            self.editTask(task: task, newTitle: newTitle)
+        }
+        
+        alertController.addAction(cancelAction)
+        alertController.addAction(saveAction)
+        
+        present(alertController, animated: true)
+    }
+    
+    func presentDeleteAlert(for task: ToDo) {
+        let alertController = UIAlertController(title: "Delete Task", message: "Are you sure you want to delete\"\(task.title)\"?", preferredStyle: .alert)
+
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+
+        let deleteAction = UIAlertAction(title: "Delete", style: .destructive) { [unowned self] _ in
+            self.deleteTask(task: task)
+        }
+
+        alertController.addAction(cancelAction)
+        alertController.addAction(deleteAction)
+
+        present(alertController, animated: true)
     }
     
     func fetchData() {
@@ -152,8 +212,8 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
             
         }
         
+        listener?.remove()
         listener = snapshotListener
         
     }
 }
-

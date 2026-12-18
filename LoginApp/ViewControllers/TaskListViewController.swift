@@ -12,7 +12,6 @@ import FirebaseAuth
 class TaskListViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     
     var toDoList: [ToDo] = []
-    
     var listener: ListenerRegistration? = nil
     
     @IBOutlet weak var tableView: UITableView!
@@ -20,22 +19,17 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // Do any additional setup after loading the view.
         tableView.dataSource = self
         tableView.delegate = self
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
         fetchData()
-        
     }
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        
         listener?.remove()
         listener = nil
     }
@@ -77,31 +71,48 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
         return swipeActions
     }
     
-    
     @IBAction func addTaskMenuClicked(_ sender: Any) {
-        let alertController = UIAlertController(title: "New Task", message: "What should be done?.", preferredStyle: .alert)
-        
-        alertController.addTextField()
+        let alertController = UIAlertController(title: "New Task", message: "What should be done?", preferredStyle: .alert)
         
         let submitAction = UIAlertAction(title: "Create", style: .default) { [unowned alertController, unowned self] _ in
             let taskTitle = alertController.textFields![0].text ?? ""
-            // Guardar tarea
             self.createTask(title: taskTitle)
+        }
+        submitAction.isEnabled = false
+        
+        alertController.addTextField { textField in
+            textField.placeholder = "Enter a task..."
             
+            NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: textField, queue: .main) { _ in
+                let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                let isEmpty = text.isEmpty
+                
+                submitAction.isEnabled = !isEmpty
+                
+                let messageText = isEmpty ? "Please enter a task before saving." : "What should be done?"
+                let color: UIColor = isEmpty ? .systemRed : .label
+                let attributedMessage = NSAttributedString(string: messageText, attributes: [.foregroundColor: color])
+                alertController.setValue(attributedMessage, forKey: "attributedMessage")
+            }
         }
         
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        
+        alertController.addAction(cancelAction)
         alertController.addAction(submitAction)
         
         present(alertController, animated: true)
     }
     
     func createTask(title: String) {
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedTitle.isEmpty else { return }
+        
         let db = Firestore.firestore()
         let userId = Auth.auth().currentUser!.uid
         do {
-            let docRef = db.collection ("ToDos").document()
-            
-            let task = ToDo(id: docRef.documentID, title: title, done: false, userId: userId)
+            let docRef = db.collection("ToDos").document()
+            let task = ToDo(id: docRef.documentID, title: trimmedTitle, done: false, userId: userId)
             try docRef.setData(from: task)
         } catch let error {
             print("Error writing to do Firestore: \(error)")
@@ -110,15 +121,14 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     
     func checkTask(task: ToDo) {
         let db = Firestore.firestore()
-        
         var task = task
         task.done = !task.done
         
         do {
             try db.collection("ToDos").document(task.id).setData(from: task)
-            print ("Document succesfully written!")
+            print("Document successfully written!")
         } catch {
-            print ("Error writing document: \(error)")
+            print("Error writing document: \(error)")
         }
     }
     
@@ -140,7 +150,7 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     
     func deleteTask(task: ToDo) {
         let db = Firestore.firestore()
-        Task{
+        Task {
             do {
                 try await db.collection("ToDos").document(task.id).delete()
             } catch {
@@ -150,19 +160,31 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     }
     
     func presentEditAlert(for task: ToDo) {
-        let alertController = UIAlertController(title: "Edit Task",message: "Update task title",preferredStyle: .alert)
-        
-        alertController.addTextField { textField in
-            textField.text = task.title
-            textField.clearButtonMode = .whileEditing
-        }
-        
-        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+        let alertController = UIAlertController(title: "Edit Task", message: "Update task title", preferredStyle: .alert)
         
         let saveAction = UIAlertAction(title: "Save", style: .default) { [unowned alertController, unowned self] _ in
             let newTitle = alertController.textFields?.first?.text ?? ""
             self.editTask(task: task, newTitle: newTitle)
         }
+        
+        alertController.addTextField { textField in
+            textField.text = task.title
+            textField.clearButtonMode = .whileEditing
+            
+            NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: textField, queue: .main) { _ in
+                let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                let isEmpty = text.isEmpty
+                
+                saveAction.isEnabled = !isEmpty
+                
+                let messageText = isEmpty ? "Please enter a task before saving." : "Update task title"
+                let color: UIColor = isEmpty ? .systemRed : .label
+                let attributedMessage = NSAttributedString(string: messageText, attributes: [.foregroundColor: color])
+                alertController.setValue(attributedMessage, forKey: "attributedMessage")
+            }
+        }
+        
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
         
         alertController.addAction(cancelAction)
         alertController.addAction(saveAction)
@@ -171,17 +193,17 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     }
     
     func presentDeleteAlert(for task: ToDo) {
-        let alertController = UIAlertController(title: "Delete Task", message: "Are you sure you want to delete\"\(task.title)\"?", preferredStyle: .alert)
-
+        let alertController = UIAlertController(title: "Delete Task", message: "Are you sure you want to delete \"\(task.title)\"?", preferredStyle: .alert)
+        
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
-
+        
         let deleteAction = UIAlertAction(title: "Delete", style: .destructive) { [unowned self] _ in
             self.deleteTask(task: task)
         }
-
+        
         alertController.addAction(cancelAction)
         alertController.addAction(deleteAction)
-
+        
         present(alertController, animated: true)
     }
     
@@ -191,7 +213,7 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
         
         let snapshotListener = db.collection("ToDos").whereField("userId", isEqualTo: userId).addSnapshotListener { querySnapshot, error in
             guard let documents = querySnapshot?.documents else {
-                print ("Error fetching documents: \(error!)")
+                print("Error fetching documents: \(error!)")
                 return
             }
             
@@ -203,17 +225,16 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
                     items.append(item)
                     print("\(document.documentID) => \(document.data())")
                 }
-            }catch {
+            } catch {
                 print("Error getting documents: \(error)")
             }
             
             self.toDoList = items
             self.tableView.reloadData()
-            
         }
         
         listener?.remove()
         listener = snapshotListener
-        
     }
 }
+
